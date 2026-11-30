@@ -55,6 +55,7 @@ header.top .head-actions{ display:flex; gap:8px; }
 .past-flag{ margin-left:8px; font-size:11px; font-weight:700; color:var(--red); background:rgba(255,59,48,0.1); padding:2px 8px; border-radius:9px; }
 .chip-dot{ display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--red); margin-left:6px; vertical-align:1px; }
 .acard.past-done{ box-shadow:inset 4px 0 0 var(--green), 0 1px 2px rgba(0,0,0,0.04), 0 8px 20px rgba(0,0,0,0.03); }
+.acard.past-vacant{ box-shadow:inset 4px 0 0 #C7C7CC, 0 1px 2px rgba(0,0,0,0.04), 0 8px 20px rgba(0,0,0,0.03); }
 .acard.past-open{ box-shadow:inset 4px 0 0 var(--red), 0 1px 2px rgba(0,0,0,0.04), 0 8px 20px rgba(0,0,0,0.03); }
 .acard.completed-view{ opacity:0.6; }
 @keyframes cardCompleteFade{ 0%{ opacity:1; transform:scale(1); } 100%{ opacity:0; transform:scale(0.95); } }
@@ -102,6 +103,44 @@ header.top .head-actions{ display:flex; gap:8px; }
 .status-pill{ display:flex; align-items:center; gap:5px; font-size:13px; font-weight:600; padding:6px 12px; border-radius:14px; cursor:pointer; user-select:none; white-space:nowrap; }
 .status-pill svg{ width:12px;height:12px; }
 .status-star{ margin-left:-3px; font-size:14px; font-weight:800; line-height:1; }
+.moved-tag{ margin-left:6px; font-size:11px; font-weight:600; color:var(--label-secondary); background:var(--gray-fill); padding:2px 7px; border-radius:8px; vertical-align:1px; }
+.share-backdrop{ position:fixed; inset:0; background:var(--bg); z-index:55; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+.share-wrap{ max-width:480px; margin:0 auto; padding:16px 12px 40px 12px; }
+.share-topbar{ display:flex; align-items:center; gap:10px; padding:4px 4px 14px 4px; }
+.share-topbar .back{ width:30px; height:30px; border-radius:50%; background:var(--card); display:flex; align-items:center; justify-content:center; color:var(--blue); flex-shrink:0; cursor:pointer; }
+.share-topbar .back svg{ width:14px; height:14px; }
+.share-title{ font-size:22px; font-weight:700; letter-spacing:-0.3px; }
+.share-card{ background:var(--card); border-radius:20px; padding:16px 14px; box-shadow:0 1px 2px rgba(0,0,0,0.04), 0 8px 20px rgba(0,0,0,0.03); }
+.share-head{ display:flex; align-items:center; gap:12px; padding-bottom:14px; }
+.share-name{ font-size:17px; font-weight:800; letter-spacing:-0.3px; line-height:1.25; }
+.share-sub{ font-size:13px; color:var(--label-secondary); margin-top:2px; }
+.share-list{ margin-top:0; }
+.share-thead{ display:flex; align-items:center; gap:6px; margin-top:10px; padding:8px 0; border-top:1px solid var(--separator); border-bottom:1px solid var(--separator); font-size:9.5px; font-weight:700; letter-spacing:0.4px; color:var(--label-secondary); }
+.share-thead .th-no{ width:22px; text-align:center; flex-shrink:0; }
+.share-thead .th-main{ flex:1; min-width:0; }
+.share-thead .th-date{ width:38px; text-align:right; flex-shrink:0; }
+.share-thead .th-status{ width:68px; text-align:center; flex-shrink:0; }
+.share-row{ display:flex; align-items:center; gap:6px; padding:10px 0; border-bottom:1px solid var(--separator); }
+.share-row:last-child{ border-bottom:none; }
+.share-row .no-badge{ width:22px; min-width:22px; padding:0; flex-shrink:0; }
+.share-row-main{ flex:1; min-width:0; display:flex; align-items:center; gap:6px; }
+.share-row-konu{ font-size:13.5px; font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.share-src{ display:inline-flex; align-items:center; gap:3px; font-size:11.5px; font-weight:600; color:var(--label-secondary); flex-shrink:0; white-space:nowrap; }
+.share-src-ic{ display:inline-flex; }
+.share-src-ic svg{ width:13px; height:13px; }
+.share-row-date{ width:38px; flex-shrink:0; text-align:right; font-size:11px; color:var(--label-secondary); white-space:nowrap; }
+.share-row-status{ width:68px; flex-shrink:0; display:flex; justify-content:center; }
+.share-pill{ cursor:default; font-size:11px; font-weight:700; padding:4px 8px; white-space:nowrap; }
+.share-legend{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 10px; padding:10px 0 2px 0; border-top:1px solid var(--separator); }
+.share-legend-item{ display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:500; color:var(--label-secondary); }
+.share-given{ font-size:12.5px; font-weight:600; color:var(--label-secondary); margin:0 0 10px 0; }
+.share-empty{ display:flex; align-items:center; justify-content:center; gap:8px; padding:26px 8px; font-size:14px; font-weight:600; color:var(--label-secondary); }
+.share-empty-icon{ width:22px; height:22px; border-radius:50%; background:rgba(52,199,89,0.14); color:var(--green); display:flex; align-items:center; justify-content:center; }
+.share-empty-icon svg{ width:12px; height:12px; }
+.share-note{ display:flex; align-items:flex-start; gap:10px; background:rgba(255,149,0,0.1); border-radius:12px; padding:11px 13px; margin-top:12px; font-size:13px; font-weight:500; color:#9A5A00; line-height:1.5; }
+.share-note svg{ width:16px; height:16px; flex-shrink:0; margin-top:1px; color:var(--orange); }
+.share-foot{ font-size:11.5px; color:var(--label-secondary); text-align:right; margin-top:12px; }
+.share-hint{ font-size:12.5px; color:var(--label-secondary); text-align:center; padding:14px 8px 12px 8px; line-height:1.5; }
 .status-empty{ background:var(--gray-fill); color:var(--label-secondary); }
 .status-yapti{ background:rgba(52,199,89,0.14); color:var(--green); }
 .status-yapmadi{ background:rgba(255,59,48,0.12); color:var(--red); }
@@ -174,6 +213,7 @@ header.top .head-actions{ display:flex; gap:8px; }
 .choice-pill.on-ekle{ background:var(--blue); color:#fff; }
 .choice-pill.on-muaf{ background:rgba(255,149,0,0.16); color:var(--orange); }
 .include-past-konu{ font-size:13.5px; font-weight:600; }
+.include-past-meta{ display:flex; align-items:center; flex-wrap:wrap; font-size:12.5px; color:var(--label-secondary); margin-top:2px; }
 .include-past-date{ font-size:12px; color:var(--label-secondary); margin-top:2px; }
 .sheet-backdrop .sheet-wrap{ max-width:480px; margin:0 auto; width:100%; }
 .sheet{ background:var(--card); width:100%; border-radius:22px 22px 0 0; padding:10px 20px max(28px, env(safe-area-inset-bottom)) 20px; max-height:88vh; overflow-y:auto; }
@@ -212,10 +252,18 @@ header.top .head-actions{ display:flex; gap:8px; }
 .flat-list .row-card:first-child{ border-top:none; }
 .history-list-row{ display:flex; align-items:center; gap:10px; padding:12px 14px; border-top:1px solid var(--separator); }
 .history-list-row:first-child{ border-top:none; }
+.history-no{ min-width:34px; height:34px; padding:0 4px; box-sizing:border-box; border-radius:17px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex-shrink:0; }
 .history-main{ flex:1; min-width:0; }
 .history-ders{ font-size:11px; font-weight:700; color:var(--blue); text-transform:uppercase; letter-spacing:0.4px; margin-bottom:2px; }
 .history-konu{ font-size:14.5px; font-weight:600; }
+.history-meta{ font-size:12.5px; color:var(--label-secondary); margin-top:2px; }
 .history-date{ font-size:12px; color:var(--label-secondary); margin-top:2px; }
+.history-side{ display:flex; flex-direction:column; align-items:flex-end; gap:5px; flex-shrink:0; }
+.history-side .history-date{ margin-top:0; font-size:11.5px; white-space:nowrap; }
+.history-meta{ display:flex; align-items:center; flex-wrap:wrap; }
+.meta-page{ display:inline-flex; align-items:center; gap:3px; margin-left:6px; }
+.meta-page:first-child{ margin-left:0; }
+.meta-page svg{ width:12px; height:12px; flex-shrink:0; }
 
 .toast{ position:fixed; left:50%; bottom:110px; transform:translateX(-50%); background:rgba(28,28,30,0.92); color:#fff; padding:12px 20px; border-radius:14px; font-size:13.5px; font-weight:600; z-index:100; box-shadow:0 8px 24px rgba(0,0,0,0.25); max-width:80%; text-align:center; }
 
@@ -316,7 +364,8 @@ let ui = {
   helpStep: null, // 0-5 when the interactive guide is open, else null
   helpDemoStatus: '',
   includePastSel: null,
-  statusBaseline: {}
+  statusBaseline: {},
+  shareView: null
 };
 
 /* ============ STATUS HELPERS ============ */
@@ -366,8 +415,12 @@ function assignedStudents(a){
   const ids = a.studentIds || [];
   return state.students.filter(s => ids.includes(s.id));
 }
+// Ödevin verildiği öğrencilerden, şu an hâlâ o sınıfta olanlar (başka sınıfa taşınanlar tamamlanma hesabına katılmaz)
+function currentMembers(a){
+  return assignedStudents(a).filter(s => s.classId === a.classId);
+}
 function isAssignmentFullyDone(a){
-  const studs = assignedStudents(a);
+  const studs = currentMembers(a);
   if(studs.length===0) return false;
   return studs.every(s => getStatus(a.id, s.id).status === 'yapti');
 }
@@ -379,8 +432,12 @@ function isOld(a){
   return !!a.kontrol && a.kontrol < addDaysISO(todayStr(), -14);
 }
 // 'active' = ana listede görünür, 'pastOpen' = geçmiş + tamamlanmamış, 'pastDone' = geçmiş + tamamlanmış
+// Ödevin verildiği öğrencilerin hiçbiri artık o sınıfta değilse (hepsi taşınmış ya da silinmiş) bekleyen kimse kalmamıştır
+function isVacant(a){
+  return (a.studentIds||[]).length > 0 && currentMembers(a).length === 0;
+}
 function assignmentKind(a){
-  if(isAssignmentFullyDone(a)) return 'pastDone';
+  if(isAssignmentFullyDone(a) || isVacant(a)) return 'pastDone';
   return isOld(a) ? 'pastOpen' : 'active';
 }
 function computeStudentScore(studentId){
@@ -437,6 +494,9 @@ const ICONS = {
   clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
   clockThin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',
+  clipboardCheck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>',
+  layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>',
+  bookmark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
   pages: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
   x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
@@ -470,6 +530,7 @@ function render(){
   if(ui.sheet) html += renderSheet();
   if(ui.confirmSheet) html += renderConfirmSheet();
   if(ui.helpStep !== null) html += renderHelp();
+  if(ui.shareView) html += renderShareView();
 
   app.innerHTML = html;
   attachEvents();
@@ -577,19 +638,24 @@ function renderHome(){
 function renderAssignmentCard(a, mode){
   const cls = state.classes.find(c=>c.id===a.classId);
   const color = colorForClass(a.classId);
-  const studs = assignedStudents(a);
+  const members = currentMembers(a);
+  // Taşınan öğrenciler listenin sonunda, "taşındı" etiketiyle görünür
+  const studs = assignedStudents(a).slice().sort((x,y) => (x.classId===a.classId?0:1) - (y.classId===a.classId?0:1));
   const open = ui.openCardId === a.id;
   const overdue = isOverdue(a);
   const fullyDone = isAssignmentFullyDone(a);
   const isCompleting = ui.completingId === a.id;
   const inPast = mode === 'past';
-  const notDoneCount = studs.filter(s => getStatus(a.id, s.id).status !== 'yapti').length;
-  const pastClass = inPast ? (fullyDone ? 'past-done' : 'past-open') : '';
+  const vacant = isVacant(a);
+  const notDoneCount = members.filter(s => getStatus(a.id, s.id).status !== 'yapti').length;
+  const pastClass = inPast ? (vacant ? 'past-vacant' : (fullyDone ? 'past-done' : 'past-open')) : '';
 
-  const dateItemControl = fullyDone
+  const dateItemControl = vacant
+    ? `<div class="date-item" style="color:var(--label-secondary); font-weight:600;">${ICONS.move} Öğrenciler taşındı</div>`
+    : fullyDone
     ? `<div class="date-item" style="color:var(--green); font-weight:600;">${ICONS.check} Tamamlandı</div>`
     : (inPast
-      ? `<div class="date-item overdue">${ICONS.warn}${studs.length===0 ? 'Öğrenci yok' : notDoneCount+' öğrenci tamamlamadı'}</div>`
+      ? `<div class="date-item overdue">${ICONS.warn}${members.length===0 ? 'Öğrenci yok' : notDoneCount+' öğrenci tamamlamadı'}</div>`
       : (overdue
         ? `<div class="date-item overdue">${ICONS.warn}Gecikti · ${fmtTR(a.kontrol)}</div>`
         : `<div class="date-item control">${ICONS.clock}${fmtTR(a.kontrol)}</div>`));
@@ -604,7 +670,7 @@ function renderAssignmentCard(a, mode){
         return `
         <div class="student-row">
           <div class="student-row-top">
-            <span class="student-name">${esc(s.name)}</span>
+            <span class="student-name">${esc(s.name)}${s.classId !== a.classId ? '<span class="moved-tag">taşındı</span>' : ''}</span>
             <span class="status-pill status-${st.status===''?'empty':st.status} ${justSaved?'pill-saved':''}" data-action="cycle-status" data-aid="${a.id}" data-sid="${s.id}">
               ${icon}${STATUS_LABEL[st.status]}${(open && statusChanged(a.id, s.id)) ? '<span class="status-star">*</span>' : ''}${late ? `<span class="late-badge" title="Kontrol tarihinden sonra yapıldı">${ICONS.clockThin}</span>` : ''}${justSaved ? `<span class="saved-mark">${ICONS.check}</span>` : ''}
             </span>
@@ -624,7 +690,7 @@ function renderAssignmentCard(a, mode){
     </div>`;
 
   return `
-  <div class="acard ${open?'open':''} ${fullyDone?'completed-view':''} ${isCompleting?'completing':''} ${pastClass}">
+  <div class="acard ${open?'open':''} ${(fullyDone||vacant)?'completed-view':''} ${isCompleting?'completing':''} ${pastClass}">
     <div class="acard-head" data-action="toggle-card" data-id="${a.id}">
       <div class="acard-body">
         <div style="display:flex; align-items:center; gap:6px; margin-bottom:8px;">
@@ -773,14 +839,18 @@ function renderStudentHistory(){
     const justSaved = ui.lastSavedKey === statusKey(a.id, s.id);
     return `
     <div class="history-list-row">
+      <div class="history-no" style="color:${colorForClass(a.classId)}; background:${hexToRgba(colorForClass(a.classId),0.15)}">${a.no||'?'}</div>
       <div class="history-main">
-        <div class="history-ders">${esc(aCls?aCls.name+' · '+aCls.subject:'')} · #${a.no||'?'}</div>
+        ${(aCls && cls && aCls.id !== cls.id) ? `<div class="history-ders">${esc(aCls.name)} · ${esc(aCls.subject)}</div>` : ''}
         <div class="history-konu">${esc(a.konu)}</div>
-        <div class="history-date">Kontrol: ${fmtTRFull(a.kontrol)}</div>
+        ${(a.kaynak || a.sayfa) ? `<div class="history-meta">${sourcePageHtml(a)}</div>` : ''}
       </div>
+      <div class="history-side">
       <span class="status-pill status-${st.status===''?'empty':st.status} ${justSaved?'pill-saved':''}" data-action="cycle-status" data-aid="${a.id}" data-sid="${s.id}">
         ${icon}${STATUS_LABEL[st.status]}${statusChanged(a.id, s.id) ? '<span class="status-star">*</span>' : ''}${l ? `<span class="late-badge">${ICONS.clockThin}</span>` : ''}${justSaved ? `<span class="saved-mark">${ICONS.check}</span>` : ''}
       </span>
+        <div class="history-date">Kontrol: ${fmtTRFull(a.kontrol)}</div>
+      </div>
     </div>`;
   }).join('');
 
@@ -816,7 +886,7 @@ function renderStudentHistory(){
       </div>
       <div class="spacer"></div>
       <div class="head-actions">
-        <div class="icon-round" data-action="share-student-history" data-id="${s.id}" title="Paylaş">${ICONS.share}</div>
+        <div class="icon-round" data-action="open-share-view" data-id="${s.id}" title="Paylaş">${ICONS.share}</div>
       </div>
     </header>
     ${missingBanner}
@@ -1075,6 +1145,7 @@ function sheetIncludePast(s){
     <div class="include-past-row">
       <div class="include-past-info">
         <div class="include-past-konu">#${a.no||'?'} ${esc(a.konu)}</div>
+        ${(a.kaynak || a.sayfa) ? `<div class="include-past-meta">${sourcePageHtml(a)}</div>` : ''}
         <div class="include-past-date">Kontrol: ${fmtTRFull(a.kontrol)}</div>
       </div>
       <div class="include-past-choices">
@@ -1089,6 +1160,13 @@ function sheetIncludePast(s){
     <div class="btn-primary" data-action="confirm-include-past" data-id="${student.id}">Kaydet</div>
     <div class="btn-secondary-outline" data-action="close-sheet" style="margin-top:8px;">Vazgeç</div>
   `;
+}
+
+// Kaynak + sayfa ikonu + sayfa aralığı (ödev kartındaki gösterimle aynı dil)
+function sourcePageHtml(a){
+  const k = a.kaynak ? `<span>${esc(a.kaynak)}</span>` : '';
+  const p = a.sayfa ? `<span class="meta-page">${ICONS.pages}${esc(a.sayfa)}</span>` : '';
+  return k + p;
 }
 
 /* ============ UTIL ============ */
@@ -1320,6 +1398,20 @@ function onAction(e){
       document.getElementById('importFile').click();
       break;
     }
+    case 'open-share-view': {
+      ui.shareView = { studentId: id, mode: 'problems' };
+      render();
+      break;
+    }
+    case 'close-share-view': {
+      ui.shareView = null;
+      render();
+      break;
+    }
+    case 'share-view-text': {
+      if(ui.shareView){ shareText(buildStudentHistoryShareText(ui.shareView.studentId, ui.shareView.mode)); }
+      break;
+    }
     case 'open-help': {
       ui.helpStep = 0;
       ui.helpDemoStatus = '';
@@ -1512,7 +1604,7 @@ const STATUS_TEXT_ICON = { yapti:'✅', yapmadi:'❌', eksik:'◻️', gelmedi:'
 const STATUS_SHARE_LABEL = Object.assign({}, STATUS_LABEL, { '':'Kontrol Edilmedi' });
 
 function buildResultsShareText(a){
-  const studs = assignedStudents(a).slice().sort((x,y)=>x.name.localeCompare(y.name,'tr'));
+  const studs = currentMembers(a).slice().sort((x,y)=>x.name.localeCompare(y.name,'tr'));
   const studentLines = studs.map(s => {
     const st = getStatus(a.id, s.id);
     const late = isLate(a, s.id);
@@ -1533,31 +1625,154 @@ function buildResultsShareText(a){
   ].join('\n');
 }
 
-function buildStudentHistoryShareText(studentId){
-  const s = state.students.find(x=>x.id===studentId);
-  if(!s) return '';
-  const cls = state.classes.find(c=>c.id===s.classId);
-  const related = state.assignments.filter(a => (a.studentIds||[]).includes(s.id)).slice().sort((a,b)=>a.kontrol.localeCompare(b.kontrol));
+const SHARE_PROBLEM = ['yapmadi','eksik','kitabi_yok','gelmedi'];
+const SHARE_ORDER_PROBLEMS = ['yapti','yapmadi','eksik','kitabi_yok'];
+const SHARE_ORDER_ALL = ['yapti','yapmadi','eksik','kitabi_yok','gelmedi',''];
 
-  let done=0, late=0, other=0;
-  const itemLines = related.map((a,i) => {
-    const st = getStatus(a.id, s.id);
-    const l = isLate(a, s.id);
-    const aCls = state.classes.find(c=>c.id===a.classId);
-    if(st.status==='yapti'){ done++; if(l) late++; } else if(st.status!=='') other++;
+function shareRowLabel(a, status, sId){
+  if(status === 'yapti') return isLate(a, sId) ? 'Geç yaptı' : 'Yaptı';
+  if(status === '') return a.kontrol < todayStr() ? 'Kontrol edilmedi' : 'Kontrol bekliyor';
+  return STATUS_LABEL[status];
+}
+
+// Paylaşım görünümü ve paylaşım metni aynı veriden üretilir
+function studentShareData(studentId, mode){
+  const s = state.students.find(x => x.id === studentId);
+  if(!s) return null;
+  const cls = state.classes.find(c => c.id === s.classId);
+  const all = state.assignments
+    .filter(a => (a.studentIds||[]).includes(s.id))
+    .slice().sort((a,b) => a.kontrol.localeCompare(b.kontrol));
+  const counts = {};
+  all.forEach(a => { const st = getStatus(a.id, s.id).status; counts[st] = (counts[st]||0) + 1; });
+  const order = mode === 'all' ? SHARE_ORDER_ALL : SHARE_ORDER_PROBLEMS;
+  const rows = all.map(a => {
+    const st = getStatus(a.id, s.id).status;
+    return { a, status: st, label: shareRowLabel(a, st, s.id), cls: state.classes.find(c => c.id === a.classId) };
+  }).filter(r => mode === 'all' || SHARE_PROBLEM.includes(r.status));
+  const base = mode === 'all' ? all.length : SHARE_ORDER_PROBLEMS.reduce((n,k) => n + (counts[k]||0), 0);
+  const parts = [];
+  if(counts.yapmadi) parts.push(`${counts.yapmadi} ödev yapılmadı`);
+  if(counts.eksik) parts.push(`${counts.eksik} ödev eksik`);
+  const unchecked = (counts.kitabi_yok||0) + (counts.gelmedi||0);
+  if(unchecked){
+    const why = (counts.kitabi_yok && counts.gelmedi) ? 'kitabı olmadığı ya da derse gelinmediği' : (counts.kitabi_yok ? 'kitabı olmadığı' : 'derse gelinmediği');
+    parts.push(`${why} için ${unchecked} ödev kontrol edilemedi`);
+  }
+  const note = parts.length ? parts.join(', ') + '.' : '';
+  const noteCap = note ? note.charAt(0).toLocaleUpperCase('tr') + note.slice(1) : '';
+  return { s, cls, rows, counts, order, base, note, noteCap, given: all.length, done: counts.yapti || 0,
+           totalLabel: (mode === 'all' ? 'Toplam ' : 'Kontrol edilen ') + base + ' ödev' };
+}
+
+function buildStudentHistoryShareText(studentId, mode){
+  mode = mode || 'all';
+  const d = studentShareData(studentId, mode);
+  if(!d) return '';
+  const { s, cls, rows, counts, order } = d;
+  const countLine = mode === 'all'
+    ? [d.totalLabel].concat(order.filter(k => counts[k]).map(k => `${k===''?'Kontrol edilmedi':STATUS_LABEL[k]}: ${counts[k]}`)).join(' · ')
+    : [`${d.given} ödev verildi · ${d.done} ödev yapıldı`,
+       ['yapmadi','eksik','kitabi_yok','gelmedi'].filter(k => counts[k]).map(k => `${STATUS_LABEL[k]}: ${counts[k]}`).join(' · ')
+      ].filter(Boolean).join('\n');
+  const itemLines = rows.map((r, i) => {
+    const a = r.a;
     const no = a.no ? '#'+a.no+' ' : '';
-    const clsTag = aCls ? `[${aCls.name} ${aCls.subject}] ` : '';
-    return `${i+1}) ${clsTag}${no}${a.konu} — ${STATUS_LABEL[st.status]}${l?' (geç)':''}\n   Kontrol: ${fmtTRFullDay(a.kontrol)}`;
+    const clsTag = (r.cls && cls && r.cls.id !== cls.id) ? `[${r.cls.name} ${r.cls.subject}] ` : '';
+    const meta = [a.kaynak, a.sayfa ? 'sayfa '+a.sayfa : ''].filter(Boolean).join(', ');
+    return `${i+1}) ${clsTag}${no}${a.konu} — ${r.label}\n   ${meta ? meta+' · ' : ''}Kontrol: ${fmtTRFullDay(a.kontrol)}`;
   });
+  const lines = [
+    `*${s.name} — ${mode==='all' ? 'Ödev Durumu' : 'Eksik Ödevler'}*`,
+    `${cls ? cls.name+' '+cls.subject : ''}`,
+    ``,
+    countLine,
+    ``,
+    ...(itemLines.length ? itemLines : [mode==='all' ? 'Kayıtlı ödev yok.' : 'Eksik ödev yok.'])
+  ];
+  if(d.noteCap) lines.push('', d.noteCap);
+  return lines.join('\n');
+}
 
-  return [
-    `*${s.name} — Ödev Geçmişi*`,
-    `${cls?cls.name+' '+cls.subject:''}`,
-    ``,
-    `Toplam: ${related.length}  ·  Yaptı: ${done} (${late} geç)  ·  Diğer: ${other}`,
-    ``,
-    ...itemLines
-  ].join('\n');
+// Kaynaklar beş sabit türe ayrılır; her türün kendi ikonu ve rengi vardır (açıklaması kartın altında)
+const SHARE_SRC_TYPES = [
+  { key:'soru',    label:'Soru Bankası', c:'var(--blue)',   i:'book' },
+  { key:'fasikul', label:'Fasikül',      c:'var(--green)',  i:'pages' },
+  { key:'test',    label:'Test',         c:'var(--orange)', i:'clipboardCheck' },
+  { key:'ek',      label:'Ek Kaynak',    c:'var(--purple)', i:'layers' },
+  { key:'diger',   label:'Diğer',        c:'var(--teal)',   i:'bookmark' }
+];
+
+// Serbest yazılan kaynak adını türe çevirir (Türkçe harf ve büyük/küçük harf farkı yok sayılır)
+function shareSourceType(kaynak){
+  const raw = (kaynak || '').trim();
+  if(!raw) return null;
+  const map = { 'ı':'i', 'ü':'u', 'ö':'o', 'ç':'c', 'ş':'s', 'ğ':'g' };
+  const t = raw.toLocaleLowerCase('tr').replace(/[ıüöçşğ]/g, ch => map[ch]);
+  if(t.includes('fasik')) return 'fasikul';
+  if(t.includes('banka')) return 'soru';
+  if(t.includes('test')) return 'test';
+  if(t.includes('soru')) return 'soru';
+  if(/(^|[\s.,;:\/\-])ek($|[\s.,;:\/\-])/.test(t) || t.includes('yardimci')) return 'ek';
+  return 'diger';
+}
+
+function renderShareView(){
+  const v = ui.shareView;
+  const d = studentShareData(v.studentId, v.mode);
+  if(!d){ ui.shareView = null; return ''; }
+  const { s, cls, rows } = d;
+  const rowsHtml = rows.map(r => {
+    const a = r.a;
+    const c = colorForClass(a.classId);
+    const typeKey = shareSourceType(a.kaynak);
+    const ty = typeKey ? SHARE_SRC_TYPES.find(x => x.key === typeKey) : null;
+    const iconHtml = ty
+      ? `<span class="share-src-ic" style="color:${ty.c}">${ICONS[ty.i]}</span>`
+      : (a.sayfa ? `<span class="share-src-ic" style="color:var(--label-secondary)">${ICONS.pages}</span>` : '');
+    const pageHtml = a.sayfa ? `<span>${esc(a.sayfa)}</span>` : '';
+    const srcHtml = (iconHtml || pageHtml) ? `<span class="share-src">${iconHtml}${pageHtml}</span>` : '';
+    return `
+    <div class="share-row">
+      <div class="no-badge" style="color:${c}; background:${hexToRgba(c,0.15)}">${a.no||'?'}</div>
+      <div class="share-row-main">
+        <span class="share-row-konu">${esc(a.konu)}</span>
+        ${srcHtml}
+      </div>
+      <div class="share-row-date">${fmtTR(a.kontrol)}</div>
+      <div class="share-row-status"><span class="status-pill status-${r.status===''?'empty':r.status} share-pill">${esc(r.label)}</span></div>
+    </div>`;
+  }).join('');
+  const legendHtml = `<div class="share-legend">${SHARE_SRC_TYPES.map(t => `<span class="share-legend-item"><span class="share-src-ic" style="color:${t.c}">${ICONS[t.i]}</span>${t.label}</span>`).join('')}</div>`;
+  const emptyText = v.mode === 'all' ? 'Kayıtlı ödev yok' : 'Eksik ödev yok';
+  const listHtml = rows.length
+    ? `<div class="share-thead"><span class="th-no">#</span><span class="th-main">ÖDEV / KAYNAK · SAYFA</span><span class="th-date">TARİH</span><span class="th-status">DURUM</span></div><div class="share-list">${rowsHtml}</div>${legendHtml}`
+    : `<div class="share-empty"><span class="share-empty-icon">${ICONS.check}</span>${emptyText}</div>`;
+  const noteHtml = d.noteCap ? `<div class="share-note">${ICONS.warn}<span>Listedeki ödevlerin tamamlanıp getirilmesi rica olunur.</span></div>` : '';
+  return `
+  <div class="share-backdrop">
+    <div class="share-wrap">
+      <div class="share-topbar">
+        <div class="back" data-action="close-share-view">${ICONS.chevronLeft}</div>
+        <div class="share-title">Paylaşım Görünümü</div>
+      </div>
+      <div class="share-card">
+        <div class="share-head">
+          <div class="avatar round" style="width:46px;height:46px;font-size:16px">${esc(initials(s.name))}</div>
+          <div>
+            <div class="share-name">${esc(s.name)} — ${v.mode==='all' ? 'Ödev Durumu' : 'Eksik Ödevler'}</div>
+            <div class="share-sub">${cls ? esc(cls.name)+' · '+esc(cls.subject) : ''}</div>
+          </div>
+        </div>
+        ${d.given > 0 ? `<div class="share-given">${d.given} ödev verildi · ${d.done} ödev yapıldı</div>` : ''}
+        ${listHtml}
+        ${noteHtml}
+        <div class="share-foot">${fmtTRFullDay(todayStr())} itibarıyla</div>
+      </div>
+      <div class="share-hint">Kartın ekran görüntüsü alınabilir ya da metin olarak paylaşılabilir.</div>
+      <div class="btn-primary" data-action="share-view-text">Metin Olarak Paylaş</div>
+    </div>
+  </div>`;
 }
 
 async function shareText(text){
@@ -1575,7 +1790,7 @@ async function shareText(text){
 async function shareAssignment(id){
   const a = state.assignments.find(x=>x.id===id);
   if(!a) return;
-  const anyStatus = assignedStudents(a).some(s => getStatus(a.id,s.id).status !== '');
+  const anyStatus = currentMembers(a).some(s => getStatus(a.id,s.id).status !== '');
   const text = anyStatus ? buildResultsShareText(a) : buildAssignmentShareText(a);
   await shareText(text);
 }
